@@ -1,19 +1,19 @@
-<img src="https://raw.githubusercontent.com/lpdfio/lpdf-js/main/lpdf-mark.svg" height="48" alt="Lpdf - PDF as Code" />
+<img src="https://raw.githubusercontent.com/lpdfdev/lpdf-js/main/lpdf-mark.svg" height="48" alt="Lpdf - PDF as Code" />
 
-[Lpdf](https://lpdf.io?utm_campaign=sdk-node&utm_medium=referral&utm_source=readme) JavaScript SDK: render PDF documents from XML or from code.
+[Lpdf](https://lpdf.dev?utm_campaign=sdk-node&utm_medium=referral&utm_source=readme) JavaScript SDK: render PDF documents from XML or from code.
 
 With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.
 
 ## Installation
 
 ```bash
-npm install @lpdfio/lpdf
+npm install @lpdfdev/lpdf
 ```
 
 ## Usage
 
 ```js
-const { L, NoAttr } = require('@lpdfio/lpdf')
+const { L, NoAttr } = require('@lpdfdev/lpdf')
 
 const engine = L.engine()
 
@@ -42,7 +42,7 @@ engine.render(doc).then((pdf) => require('node:fs').writeFileSync('proposal.pdf'
 An ES module or a TypeScript file imports the same names:
 
 ```js
-import { L, NoAttr } from '@lpdfio/lpdf'
+import { L, NoAttr } from '@lpdfdev/lpdf'
 ```
 
 ## Requirements
@@ -52,12 +52,12 @@ import { L, NoAttr } from '@lpdfio/lpdf'
 
 ## Docs
 
-[lpdf.io/docs](https://lpdf.io/docs/install/?sdk=js&utm_campaign=sdk-node&utm_medium=referral&utm_source=readme)
+[lpdf.dev/docs](https://lpdf.dev/docs/install/?sdk=js&utm_campaign=sdk-node&utm_medium=referral&utm_source=readme)
 
 ## Issues
 
-Report bugs and request features at [github.com/lpdfio/lpdf/issues](https://github.com/lpdfio/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
+Report bugs and request features at [github.com/lpdfdev/lpdf/issues](https://github.com/lpdfdev/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
 
 ---
 
-Licensed under the Lpdf License. See [LICENSE](https://github.com/lpdfio/lpdf-js/blob/main/LICENSE) for full terms.
+Licensed under the Lpdf License. See [LICENSE](https://github.com/lpdfdev/lpdf-js/blob/main/LICENSE) for full terms.

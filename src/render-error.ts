@@ -21,7 +21,7 @@ export function engineCrashed(work: string): string {
         : work === 'merge' ? [work, 'the PDFs']
         : ['render', 'the document'];
     return `The engine crashed during the ${what}. This is a bug in Lpdf, or the ${what} ran out of memory before its `
-        + `cap stopped it: please report it with ${files} at https://github.com/lpdfio/lpdf/issues.`;
+        + `cap stopped it: please report it with ${files} at https://github.com/lpdfdev/lpdf/issues.`;
 }
 
 /** What a render that crashes the engine rejects with, the same in every SDK of Lpdf. */

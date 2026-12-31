@@ -1,5 +1,5 @@
 {
-  "name": "@lpdfio/lpdf",
+  "name": "@lpdfdev/lpdf",
   "version": "0.0.0",
   "description": "Lpdf JavaScript SDK: render PDF documents from XML or from code. With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.",
   "main": "dist/index.js",
@@ -24,14 +24,14 @@
     "build:browser": "tsc -p tsconfig.browser.json && tsc -p tsconfig.browser-worker.json && node build-browser.mjs",
     "test":          "tsc -p test/types && node --test test/render.test.mjs test/cross-industry-invoice.test.mjs test/package-entry.test.mjs test/cli.test.mjs test/browser-types.test.mjs test/browser-engine.test.mjs test/timeout.test.mjs test/memory.test.mjs test/stamp.test.mjs test/merge.test.mjs test/split.test.mjs test/third-party-licenses.test.mjs"
   },
-  "author": "lpdf.io",
-  "homepage": "https://lpdf.io",
+  "author": "lpdf.dev",
+  "homepage": "https://lpdf.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lpdfio/lpdf-js"
+    "url": "https://github.com/lpdfdev/lpdf-js"
   },
   "bugs": {
-    "url": "https://github.com/lpdfio/lpdf/issues"
+    "url": "https://github.com/lpdfdev/lpdf/issues"
   },
   "keywords": ["pdf", "wasm", "xml", "document", "lpdf", "factur-x", "zugferd", "e-invoice"],
   "license": "SEE LICENSE IN LICENSE",

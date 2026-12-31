@@ -2,7 +2,7 @@ name: Release candidate
 run-name: "RC ${{ github.event.client_payload.version }}: build and test, no publish"
 
 # Answers core's `core-rc` dispatch for a vX.Y.0-rc.N tag (Lpdf-devcycle.md
-# §4.2 in lpdfio/lpdf). Builds and tests this repo's main against the RC
+# §4.2 in lpdfdev/lpdf). Builds and tests this repo's main against the RC
 # engine and keeps the package as a run artifact. Publishes nothing: no npm,
 # no tag, no changelog, no GitHub Release, and no publishing secret is used.
 # release.yml stays the only path to npm.
@@ -47,7 +47,7 @@ jobs:
           DOWNLOADED=""
           for attempt in 1 2 3; do
             gh release download "$CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf.js" \
               --pattern "lpdf_bg.wasm" \
               --pattern "lpdf-web.js" \
@@ -79,7 +79,7 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse \
             --branch "$CORE_TAG" \
-            https://github.com/lpdfio/lpdf.git _schema
+            https://github.com/lpdfdev/lpdf.git _schema
           git -C _schema sparse-checkout set schema scripts
           node _schema/scripts/gen-sdk-api.mjs --check --sdk node=.
           node _schema/scripts/check-sdk-parity.mjs --sdk node=.
@@ -90,7 +90,7 @@ jobs:
       - name: Fetch test fixtures, snapshots and assets from core
         run: |
           git clone --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
-            https://github.com/lpdfio/lpdf.git _core
+            https://github.com/lpdfdev/lpdf.git _core
           git -C _core sparse-checkout set test/fixtures test/snapshots test/assets
           mkdir -p test/fixtures test/snapshots test/assets
           cp -r _core/test/fixtures/. test/fixtures/
@@ -110,7 +110,7 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse \
             --branch "$CORE_TAG" \
-            https://github.com/lpdfio/lpdf.git _check
+            https://github.com/lpdfdev/lpdf.git _check
           git -C _check sparse-checkout set scripts test
           node _check/scripts/check-codegen-sdk.mjs --sdk node=. --engine wasm
           rm -rf _check
