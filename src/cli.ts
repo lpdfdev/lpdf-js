@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * The `lpdf` command of the package: `npx @lpdfio/lpdf convert …` and `codegen …`, or `lpdf …` after
- * `npm install -g @lpdfio/lpdf`. It takes the flags of Lpdf's native command and gives its messages, so one page
+ * The `lpdf` command of the package: `npx @lpdfdev/lpdf convert …` and `codegen …`, or `lpdf …` after
+ * `npm install -g @lpdfdev/lpdf`. It takes the flags of Lpdf's native command and gives its messages, so one page
  * of the docs covers both; `license` and `benchmark` are the native command's only.
  *
  * A render runs on the SDK's engine, with its time limit and memory cap. The files the XML names with a `src`

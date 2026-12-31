@@ -16,7 +16,7 @@ const require = createRequire(import.meta.url);
 
 describe('the main entry', () => {
   it('is imported by name from an ES module', async () => {
-    const { L, NoAttr, PdfEngine } = await import('@lpdfio/lpdf');
+    const { L, NoAttr, PdfEngine } = await import('@lpdfdev/lpdf');
 
     assert.equal(typeof L.engine, 'function');
     assert.equal(typeof PdfEngine, 'function');
@@ -24,7 +24,7 @@ describe('the main entry', () => {
   });
 
   it('is required by name from CommonJS', () => {
-    const { L, NoAttr, PdfEngine } = require('@lpdfio/lpdf');
+    const { L, NoAttr, PdfEngine } = require('@lpdfdev/lpdf');
 
     assert.equal(typeof L.engine, 'function');
     assert.equal(typeof PdfEngine, 'function');
@@ -32,8 +32,8 @@ describe('the main entry', () => {
   });
 
   it('gives an ES module and CommonJS the same exports', async () => {
-    const esm = await import('@lpdfio/lpdf');
-    const cjs = require('@lpdfio/lpdf');
+    const esm = await import('@lpdfdev/lpdf');
+    const cjs = require('@lpdfdev/lpdf');
 
     for (const name of Object.keys(cjs)) {
       assert.equal(esm[name], cjs[name], `${name} differs between import and require`);
@@ -41,7 +41,7 @@ describe('the main entry', () => {
   });
 
   it('renders a document built from the ES module import', async () => {
-    const { L, NoAttr } = await import('@lpdfio/lpdf');
+    const { L, NoAttr } = await import('@lpdfdev/lpdf');
     const doc = L.document({ size: 'A4' }, [
       L.section(NoAttr, [L.layout({ margin: '48pt' }, [L.text(NoAttr, ['Hello, Lpdf'])])]),
     ]);

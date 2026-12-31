@@ -109,7 +109,7 @@ const { RenderQueue } = require(join(PACKAGE, 'render-queue.js'));
 // The same in every SDK of Lpdf.
 const ENGINE_CRASHED =
     'The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap '
-    + 'stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues.';
+    + 'stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues.';
 
 function marked(mark) {
     return `<lpdf version="1"><!-- ${mark} --><document><section><layout><text>x</text></layout></section></document></lpdf>`;
@@ -239,7 +239,7 @@ describe('the timeout', () => {
         for (const [work, files, run] of runs) {
             const message = `The engine crashed during the ${work}. This is a bug in Lpdf, or the ${work} ran out of `
                 + `memory before its cap stopped it: please report it with ${files} at `
-                + 'https://github.com/lpdfio/lpdf/issues.';
+                + 'https://github.com/lpdfdev/lpdf/issues.';
             await assert.rejects(run, { name: 'LpdfRenderError', message, cause: 'RuntimeError: unreachable' });
         }
     });

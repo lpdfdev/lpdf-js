@@ -1,4 +1,4 @@
-// The package's `lpdf` command, as `npx @lpdfio/lpdf` runs it: dist/cli.js in a child process, on files in a
+// The package's `lpdf` command, as `npx @lpdfdev/lpdf` runs it: dist/cli.js in a child process, on files in a
 // new folder, with the messages it prints.
 //
 // Run with: node --test test/cli.test.mjs

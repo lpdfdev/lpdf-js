@@ -81,10 +81,10 @@ describe('stamp', () => {
     assert.equal(update(input, output).match(/\/Subtype\s*\/Image/g)?.length, 2);
   });
 
-  it('gives each stamped page the attribution line, linked to lpdf.io, without a license key', async () => {
+  it('gives each stamped page the attribution line, linked to lpdf.dev, without a license key', async () => {
     const input = await pdf(1);
     const output = await new PdfEngine().stamp(input, [{ image: png(10, 10), page: '1', anchor: 'center', width: '50pt', height: '50pt' }]);
-    assert.match(update(input, output), /\(https:\/\/lpdf\.io\)/);
+    assert.match(update(input, output), /\(https:\/\/lpdf\.dev\)/);
   });
 
   it('rejects with the engine error for a page the PDF does not have, and for an image that is not a PNG', async () => {

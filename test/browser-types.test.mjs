@@ -1,6 +1,6 @@
 // The browser entry's types as a consumer gets them: from the packed package, through its `exports`.
 // The build writes dist/browser.d.ts with tsconfig.browser.json, apart from the declarations of the main entry,
-// since src/browser.ts is not part of that build. A TypeScript file that imports `@lpdfio/lpdf/browser` gets types
+// since src/browser.ts is not part of that build. A TypeScript file that imports `@lpdfdev/lpdf/browser` gets types
 // only when that file is there, resolves nothing outside the package and exports what src/browser.ts does.
 //
 // Run with: node --test test/browser-types.test.mjs
@@ -24,7 +24,7 @@ const consumer = `
 import {
   initLpdf, NoAttr, LpdfRenderError, ChartType, PageSize,
   type ChartAttr, type LpdfBrowser, type PdfDocument, type PdfSource, type RenderOptions, type SplitOptions, type StampAttr,
-} from '@lpdfio/lpdf/browser';
+} from '@lpdfdev/lpdf/browser';
 
 const none: null = NoAttr;
 const chart: ChartAttr = { type: ChartType.Bar, height: '200pt' };
@@ -64,7 +64,7 @@ const wrong: ChartAttr = { type: 'bar-chart', height: '200pt' };
 `;
 
 // A module that re-exports the entry, to read the names a consumer gets.
-const reExport = `export * from '@lpdfio/lpdf/browser';\n`;
+const reExport = `export * from '@lpdfdev/lpdf/browser';\n`;
 
 // The two ways a modern project resolves a package's `exports`.
 const resolutions = [
@@ -107,8 +107,8 @@ describe('the browser entry of the packed package', () => {
 
     // The package as `npm install` leaves it, with no dependency of its own to find.
     project = join(work, 'project');
-    mkdirSync(join(project, 'node_modules', '@lpdfio', 'lpdf'), { recursive: true });
-    execFileSync('tar', ['-xzf', packed.filename, '-C', 'project/node_modules/@lpdfio/lpdf', '--strip-components=1'], { cwd: work });
+    mkdirSync(join(project, 'node_modules', '@lpdfdev', 'lpdf'), { recursive: true });
+    execFileSync('tar', ['-xzf', packed.filename, '-C', 'project/node_modules/@lpdfdev/lpdf', '--strip-components=1'], { cwd: work });
 
     writeFileSync(join(project, 'package.json'), '{ "type": "module" }\n');
     writeFileSync(join(project, 'main.ts'), consumer);

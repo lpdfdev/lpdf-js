@@ -454,7 +454,7 @@ describe('LpdfEngine', () => {
     const document = L.document(null, [
       L.section(null, [
         L.layer(null, [L.circle({ x: '25pt', y: '25pt', r: '25pt', fill: '#ff0000' })]),
-        L.layout(null, [L.barcode({ type: 'qr', data: 'https://lpdf.io', width: '80pt' })]),
+        L.layout(null, [L.barcode({ type: 'qr', data: 'https://lpdf.dev', width: '80pt' })]),
       ]),
     ]);
     const bytes = await new PdfEngine().setLicenseKey('test-key').render(document);
@@ -1146,9 +1146,9 @@ describe('LpdfCanvas serialization', () => {
   });
 
   it('barcodeAt emits a barcode-at with its size and position', () => {
-    const node = L.barcodeAt({ type: 'qr', data: 'https://lpdf.io', x: '10pt', y: '20pt', width: '60pt' });
+    const node = L.barcodeAt({ type: 'qr', data: 'https://lpdf.dev', x: '10pt', y: '20pt', width: '60pt' });
     assert.equal(node.type, 'barcode-at');
-    assert.equal(node.attrs.data, 'https://lpdf.io');
+    assert.equal(node.attrs.data, 'https://lpdf.dev');
     assert.equal(node.attrs.width, '60pt');
   });
 
@@ -1519,13 +1519,13 @@ describe('attributes follow the schema', () => {
   });
 
   it('link and span carry href', () => {
-    assert.equal(L.link({ href: 'https://lpdf.io' }, []).attrs.href, 'https://lpdf.io');
-    assert.equal(L.span({ href: 'https://lpdf.io' }, ['x']).attrs.href, 'https://lpdf.io');
+    assert.equal(L.link({ href: 'https://lpdf.dev' }, []).attrs.href, 'https://lpdf.dev');
+    assert.equal(L.span({ href: 'https://lpdf.dev' }, ['x']).attrs.href, 'https://lpdf.dev');
   });
 
   it('field carries its type and name as attributes', () => {
-    const node = L.field({ type: 'text', name: 'email', maxLen: 40, actionUrl: 'https://lpdf.io' });
-    assert.deepEqual(node.attrs, { type: 'text', name: 'email', 'max-len': 40, 'action-url': 'https://lpdf.io' });
+    const node = L.field({ type: 'text', name: 'email', maxLen: 40, actionUrl: 'https://lpdf.dev' });
+    assert.deepEqual(node.attrs, { type: 'text', name: 'email', 'max-len': 40, 'action-url': 'https://lpdf.dev' });
   });
 
   it('layout builders take their content as optional', () => {
@@ -1541,7 +1541,7 @@ describe('attributes follow the schema', () => {
           L.column({ gap: '12pt' }, [
             L.text({ align: 'right', bold: true }, ['Title']),
             L.text(null, ['Body ', L.span({ bold: true }, ['bold']), ' text']),
-            L.link({ href: 'https://lpdf.io' }, [L.text(null, ['link'])]),
+            L.link({ href: 'https://lpdf.dev' }, [L.text(null, ['link'])]),
           ]),
         ]),
         L.layer({ page: 'each' }, [

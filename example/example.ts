@@ -3,7 +3,7 @@
  *
  * An example is a folder examples/<n>-<id>/ with its document.xml, its document.json if it has data, and the
  * fonts, images and color profiles its <assets> name, by paths relative to the folder. Each is rendered the way the
- * docs on lpdf.io render it: a fresh engine, those files loaded, the data passed to render, and one fixed date, which
+ * docs on lpdf.dev render it: a fresh engine, those files loaded, the data passed to render, and one fixed date, which
  * a PDF/X example such as the brochure carries.
  *
  * Run from lpdf's root, after building the adapter (make build-sdk-node):

@@ -6,7 +6,7 @@
  *
  * Usage:
  *
- *   import { initLpdf } from '@lpdfio/lpdf/browser'
+ *   import { initLpdf } from '@lpdfdev/lpdf/browser'
  *
  *   const lpdf = await initLpdf('/assets/lpdf_bg.wasm', licenseKey)
  *   const pdfBytes = await lpdf.render(xmlString)

@@ -282,7 +282,7 @@ describe('LCrossIndustryInvoice on a stand-in engine', () => {
   it('gives the crash error when the engine on the calling thread traps, and reads with a fresh one after', { skip: !HAS_FIXTURES }, () => {
     // The same in every SDK of Lpdf.
     const crashed = 'The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before '
-      + 'its cap stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues.';
+      + 'its cap stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues.';
     assert.throws(() => standIn.LCrossIndustryInvoice.extractInvoiceData(marked('trap')),
       (e) => e instanceof standIn.LpdfRenderError && e.message === crashed && e.cause === 'RuntimeError: unreachable');
     const loads = globalThis.lpdfStandInLoads;

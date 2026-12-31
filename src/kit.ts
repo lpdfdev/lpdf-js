@@ -8,7 +8,7 @@
  *
  * @example
  * ```ts
- * import { L, NoAttr } from '@lpdfio/lpdf';
+ * import { L, NoAttr } from '@lpdfdev/lpdf';
  *
  * const doc = L.document({ meta: { title: 'My Doc' } }, [
  *   L.section({ size: 'A4' }, [
